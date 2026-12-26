@@ -57,6 +57,7 @@ Ask at most 3–5 targeted questions, then stop.
 ```
 # Research: <question>
 Type: Repository
+Commit: <output of `git rev-parse --short HEAD`; add "+ uncommitted changes" if `git status --porcelain` is not empty; "none" outside git>
 
 ## Answer (TL;DR)
 <2–4 sentences directly answering the question>

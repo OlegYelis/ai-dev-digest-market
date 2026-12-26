@@ -32,7 +32,7 @@ For several independent questions, ask for one agent per question. They run in p
 | What already exists for feature X? | Contracts, components, messages, docs | Declared pieces, including unused ones |
 | How does a library or API behave? | Official docs, release notes, source | Findings with links, matched to the version you use |
 
-Every report ends with a confidence level and a **Not found** section that says what was searched and where.
+Repository reports start with the commit they were made at, so you can tell when `file:line` references are out of date. Every report ends with a confidence level and a **Not found** section that says what was searched and where.
 
 ## Good to know
 
