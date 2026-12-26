@@ -1,0 +1,6 @@
+# Takes effect only when branch protection on main requires review from code owners.
+# The last matching line wins.
+* @OlegYelis
+
+# Per-plugin owners, alphabetical:
+# /plugins/<name>/ @owner @OlegYelis

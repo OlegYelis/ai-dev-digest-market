@@ -1,0 +1,41 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test the scripts
+        run: node --test scripts/*.test.mjs
+      - name: Check catalog structure and versions
+        env:
+          # Empty on push, which skips the version check.
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE_SHA" ]; then BASE_SHA="$(git merge-base "$BASE_SHA" HEAD)"; fi
+          node scripts/validate-marketplace.mjs $BASE_SHA
+      - run: npm install -g @anthropic-ai/claude-code@latest
+      - name: Validate with Claude Code
+        run: |
+          # Claude Code warns about an empty catalog, and --strict would fail on that.
+          if jq -e '.plugins == []' .claude-plugin/marketplace.json; then
+            claude plugin validate .
+            exit
+          fi
+          claude plugin validate --strict .
+          for plugin in plugins/*/; do claude plugin validate --strict "$plugin"; done
