@@ -99,7 +99,7 @@ export function ArtifactDetail({ catalog, entry }: { catalog: Catalog; entry: En
   const parent = catalog.entries.find((other) => other.id === `plugin:${entry.plugin}`)
   return (
     <div className="page">
-      <nav className="back" aria-label="Breadcrumb">
+      <nav className="back" aria-label={t.breadcrumb}>
         <a href="#/search">{t.brand}</a> / <a href={pluginHref(entry.plugin)}>{parent?.displayName ?? entry.plugin}</a> / {entry.name}
       </nav>
       <header>

@@ -72,7 +72,7 @@ export function App({ catalog }: { catalog: Catalog }) {
       <button type="button" className="skip" onClick={() => main.current!.focus()}>{t.skipToContent}</button>
       <header className="topbar">
         <a className="brand" href="#/">
-          <span className="logo" aria-hidden="true">◆</span>{t.brand}<span className="tag">dev-digest</span>
+          <span className="logo" aria-hidden="true">◆</span>{t.brand}<span className="tag">{t.brandTag}</span>
         </a>
         <div className="global-search">
           <span aria-hidden="true">⌕</span>
@@ -86,7 +86,7 @@ export function App({ catalog }: { catalog: Catalog }) {
         </div>
         <button type="button" className="btn mono" aria-label={t.openPalette} title={t.openPalette} onClick={() => setPalette(true)}>⌘K</button>
         <button type="button" className="btn theme" aria-label={t.toggleTheme} title={t.toggleTheme} onClick={toggleTheme} />
-        <a className="github" href={repoUrl} target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a className="github" href={repoUrl} target="_blank" rel="noreferrer">{t.github} ↗</a>
       </header>
       <main ref={main} tabIndex={-1}>{page()}</main>
       <footer>
@@ -94,8 +94,8 @@ export function App({ catalog }: { catalog: Catalog }) {
         <a href="#/whats-new">{t.whatsNew}</a>
         <a href="#/collections">{t.collections}</a>
         <a href="#/graph">{t.graph}</a>
-        <a href={repoUrl} target="_blank" rel="noreferrer">GitHub</a>
-        <a href="feed.xml">RSS</a>
+        <a href={repoUrl} target="_blank" rel="noreferrer">{t.github}</a>
+        <a href="feed.xml">{t.rss}</a>
         <span className="mono faint">{t.version(version)}</span>
       </footer>
       {palette && <Palette provider={provider} onClose={() => setPalette(false)} />}

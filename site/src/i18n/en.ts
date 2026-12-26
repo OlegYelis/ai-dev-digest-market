@@ -2,10 +2,14 @@ import type { Kind } from '../catalog.ts'
 
 const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 
-// Every interface text. Catalog content is shown as it is.
+// Every text of the site, also the ones used by index.html and the indexer. Catalog content is shown as it is.
 export const t = {
   brand: 'Catalog',
+  brandTag: 'dev-digest',
   siteTitle: 'AI Dev Digest catalog',
+  siteDescription: 'Search and install Claude Code plugins, skills and agents from AI Dev Digest.',
+  noScript: 'This catalog needs JavaScript.',
+  github: 'GitHub',
   kind: { plugin: 'plugin', skill: 'skill', agent: 'agent', command: 'command', hook: 'hook', mcp: 'MCP' } satisfies Record<Kind, string>,
   kinds: { plugin: 'plugins', skill: 'skills', agent: 'agents', command: 'commands', hook: 'hooks', mcp: 'MCP' } satisfies Record<Kind, string>,
   countOf: (kind: Exclude<Kind, 'plugin'>, n: number) => (kind === 'mcp' ? `${n} MCP` : count(n, kind)),
@@ -62,10 +66,18 @@ export const t = {
   readme: 'README',
   changelog: 'Changelog',
   documentation: 'Documentation',
+  breadcrumb: 'Breadcrumb',
+  image: 'image',
   tools: 'Tools / permissions',
   model: (name: string) => `model: ${name}`,
 
   subscribe: 'Subscribe',
+  rss: 'RSS',
+  json: 'JSON',
+  feedTitle: (marketplace: string) => `${marketplace}: plugin releases`,
+  feedDescription: 'New plugin versions',
+  hookDescription: (event: string, matchers: string) => `Runs on ${event}${matchers && ` for ${matchers}`}.`,
+  mcpDescription: (target: string) => `MCP server: ${target}.`,
   noReleases: 'No releases yet.',
   noCollections: 'No collections yet.',
   graphText: 'An arrow points from a plugin to a plugin it depends on. Select a plugin to open it.',

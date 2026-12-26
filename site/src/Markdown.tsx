@@ -2,6 +2,7 @@ import DOMPurify from 'dompurify'
 import { marked } from 'marked'
 import { useMemo } from 'react'
 import type { Entry } from './catalog.ts'
+import { t } from './i18n/en.ts'
 
 function render(source: string, entry: Entry) {
   const doc = new DOMParser().parseFromString(marked.parse(source, { async: false }), 'text/html')
@@ -18,7 +19,7 @@ function render(source: string, entry: Entry) {
   for (const image of doc.querySelectorAll('img')) {
     const url = URL.parse(image.getAttribute('src') ?? '', base)
     const text = doc.createElement(url && !image.closest('a') ? 'a' : 'span')
-    text.textContent = image.alt || 'image'
+    text.textContent = image.alt || t.image
     if (url && text instanceof HTMLAnchorElement) Object.assign(text, { href: url.href, target: '_blank', rel: 'noreferrer' })
     image.replaceWith(text)
   }

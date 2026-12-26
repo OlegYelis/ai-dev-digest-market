@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { t } from '../src/i18n/en.ts'
 
 const KINDS = ['plugin', 'skill', 'agent', 'command', 'hook', 'mcp']
 // shortcut: only the first characters of a body are searchable, raise it if searches miss text deep in long skills.
@@ -212,14 +213,14 @@ export function buildIndex(root, { repo, commit, collections = [] }) {
       }
       for (const [event, { path, groups }] of hooks) {
         const matchers = groups.map((group) => group.matcher).filter(Boolean).join(', ')
-        children.push(fromJson('hook', event, path, { [event]: groups }, `Runs on ${event}${matchers ? ` for ${matchers}` : ''}.`))
+        children.push(fromJson('hook', event, path, { [event]: groups }, t.hookDescription(event, matchers)))
       }
       const servers = new Map()
       for (const [path, config] of [[`${dir}/.mcp.json`, readJson(`${dir}/.mcp.json`)], [manifestPath, inline(manifest.mcpServers)]]) {
         for (const [server, value] of Object.entries(config?.mcpServers ?? config ?? {})) servers.set(server, { path, value })
       }
       for (const [server, { path, value }] of servers) {
-        children.push(fromJson('mcp', server, path, value, `MCP server: ${value.command ?? value.url ?? server}.`))
+        children.push(fromJson('mcp', server, path, value, t.mcpDescription(value.command ?? value.url ?? server)))
       }
     }
 
@@ -292,7 +293,7 @@ export function buildFeeds(releases, { repo }) {
     content_text: release.summary,
     date_published: release.date && `${release.date}T00:00:00Z`,
   }))
-  const title = `${name}: plugin releases`
+  const title = t.feedTitle(name)
   const rss = items.map((item) =>
     `<item><title>${escapeXml(item.title)}</title><link>${escapeXml(item.url)}</link>` +
     `<guid isPermaLink="false">${escapeXml(item.id)}</guid><description>${escapeXml(item.content_text)}</description>` +
@@ -300,7 +301,7 @@ export function buildFeeds(releases, { repo }) {
   return {
     json: { version: 'https://jsonfeed.org/version/1.1', title, home_page_url: siteUrl, feed_url: `${siteUrl}feed.json`, items },
     xml: `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${escapeXml(title)}</title>` +
-      `<link>${siteUrl}</link><description>New plugin versions</description>${rss.join('')}</channel></rss>\n`,
+      `<link>${siteUrl}</link><description>${escapeXml(t.feedDescription)}</description>${rss.join('')}</channel></rss>\n`,
   }
 }
 

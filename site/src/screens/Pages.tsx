@@ -7,7 +7,7 @@ export const WhatsNew = ({ catalog }: { catalog: Catalog }) => (
     <a className="back" href="#/">{t.backHome}</a>
     <div className="section-head">
       <h1>{t.whatsNew}</h1>
-      <span className="small">{t.subscribe}: <a href="feed.xml">RSS</a> · <a href="feed.json">JSON</a></span>
+      <span className="small">{t.subscribe}: <a href="feed.xml">{t.rss}</a> · <a href="feed.json">{t.json}</a></span>
     </div>
     {!catalog.releases.length && <p className="empty">{t.noReleases}</p>}
     <div className="stack">

@@ -40,4 +40,4 @@ The id of an artifact is the last part of its address on the site: `#/artifact/<
 
 ## Interface texts
 
-All in `src/i18n/en.ts`.
+All in `src/i18n/en.ts`, including the texts of `index.html`, the feeds and the generated descriptions.
