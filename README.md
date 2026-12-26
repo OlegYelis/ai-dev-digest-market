@@ -15,8 +15,12 @@ In a Claude Code session:
 
 | Plugin | What it does | Hooks / MCP servers |
 | :- | :- | :- |
+| [`sdd-engineering`](plugins/sdd-engineering/README.md) | Spec-Driven Development: spec, plan, implementation, verification, retrospective | None |
+| [`architecture-review`](plugins/architecture-review/README.md) | Read-only agent that checks a change against your architecture rules | None |
+| [`research-tools`](plugins/research-tools/README.md) | Read-only agent that answers questions from code or the web, with evidence | None |
+| [`engineering-paved-path`](plugins/engineering-paved-path/README.md) | 13 skills for React, Next.js, Fastify, Drizzle, Postgres, testing and security | None |
 
-No plugins yet.
+`sdd-engineering` installs the other three. `architecture-review` installs `engineering-paved-path`.
 
 ## Update
 

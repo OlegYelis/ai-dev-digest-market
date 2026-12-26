@@ -1,0 +1,19 @@
+{
+  "name": "engineering-paved-path",
+  "version": "1.0.0",
+  "description": "Shared engineering skills for TypeScript apps: React, Next.js, Fastify, Drizzle, Postgres, Zod, architecture, testing and security.",
+  "author": {
+    "name": "AI Dev Digest"
+  },
+  "repository": "https://github.com/OlegYelis/ai-dev-digest-market",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "nextjs",
+    "fastify",
+    "typescript",
+    "architecture",
+    "testing",
+    "security"
+  ]
+}
