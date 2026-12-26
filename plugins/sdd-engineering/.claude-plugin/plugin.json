@@ -1,0 +1,30 @@
+{
+  "name": "sdd-engineering",
+  "version": "1.0.0",
+  "description": "Spec-Driven Development workflow: spec, plan, implementation, verification and retrospective.",
+  "author": {
+    "name": "AI Dev Digest"
+  },
+  "repository": "https://github.com/OlegYelis/ai-dev-digest-market",
+  "license": "MIT",
+  "keywords": [
+    "spec-driven-development",
+    "planning",
+    "multi-agent",
+    "workflow"
+  ],
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "research-tools",
+      "version": "^1.0.0"
+    },
+    {
+      "name": "architecture-review",
+      "version": "^1.0.0"
+    }
+  ]
+}

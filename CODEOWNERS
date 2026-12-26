@@ -4,3 +4,7 @@
 
 # Per-plugin owners, alphabetical:
 # /plugins/<name>/ @owner @OlegYelis
+/plugins/architecture-review/ @OlegYelis
+/plugins/engineering-paved-path/ @OlegYelis
+/plugins/research-tools/ @OlegYelis
+/plugins/sdd-engineering/ @OlegYelis

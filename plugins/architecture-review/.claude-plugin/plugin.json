@@ -1,0 +1,22 @@
+{
+  "name": "architecture-review",
+  "version": "1.0.0",
+  "description": "Read-only agent that reviews a change against the project's architecture rules.",
+  "author": {
+    "name": "AI Dev Digest"
+  },
+  "repository": "https://github.com/OlegYelis/ai-dev-digest-market",
+  "license": "MIT",
+  "keywords": [
+    "architecture",
+    "code-review",
+    "read-only",
+    "agent"
+  ],
+  "dependencies": [
+    {
+      "name": "engineering-paved-path",
+      "version": "^1.0.0"
+    }
+  ]
+}

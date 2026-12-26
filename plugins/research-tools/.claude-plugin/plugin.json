@@ -1,0 +1,15 @@
+{
+  "name": "research-tools",
+  "version": "1.0.0",
+  "description": "Read-only research agent that answers a concrete question from the codebase or the web, with evidence.",
+  "author": {
+    "name": "AI Dev Digest"
+  },
+  "repository": "https://github.com/OlegYelis/ai-dev-digest-market",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "read-only",
+    "agent"
+  ]
+}

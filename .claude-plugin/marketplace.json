@@ -4,5 +4,26 @@
   "owner": {
     "name": "AI Dev Digest"
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "engineering-paved-path",
+      "source": "./plugins/engineering-paved-path",
+      "description": "Shared engineering skills for TypeScript apps: React, Next.js, Fastify, Drizzle, Postgres, Zod, architecture, testing and security."
+    },
+    {
+      "name": "research-tools",
+      "source": "./plugins/research-tools",
+      "description": "Read-only research agent that answers a concrete question from the codebase or the web, with evidence."
+    },
+    {
+      "name": "architecture-review",
+      "source": "./plugins/architecture-review",
+      "description": "Read-only agent that reviews a change against the project's architecture rules."
+    },
+    {
+      "name": "sdd-engineering",
+      "source": "./plugins/sdd-engineering",
+      "description": "Spec-Driven Development workflow: spec, plan, implementation, verification and retrospective."
+    }
+  ]
 }
