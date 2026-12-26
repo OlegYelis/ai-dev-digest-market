@@ -10,8 +10,9 @@ import { createRoot } from 'react-dom/client'
 import { App } from './App.tsx'
 import { loadCatalog } from './catalog.ts'
 import { t } from './i18n/en.ts'
+import { initTheme } from './theme.ts'
 
-document.documentElement.dataset.theme = localStorage.getItem('theme') ?? 'dark'
+initTheme()
 
 const root = createRoot(document.getElementById('root')!)
 root.render(<p className="page dim">{t.loading}</p>)

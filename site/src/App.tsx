@@ -9,6 +9,7 @@ import { Graph } from './screens/Graph.tsx'
 import { Home } from './screens/Home.tsx'
 import { CollectionDetail, Collections, GettingStarted, WhatsNew } from './screens/Pages.tsx'
 import { Search } from './screens/Search.tsx'
+import { toggleTheme } from './theme.ts'
 
 export function App({ catalog }: { catalog: Catalog }) {
   const { screen, id, params } = useRoute()
@@ -35,12 +36,6 @@ export function App({ catalog }: { catalog: Catalog }) {
     // Move screen readers and Tab to the new page, but never away from someone typing.
     if (!(document.activeElement instanceof HTMLInputElement)) main.current!.focus({ preventScroll: true })
   }, [screen, id])
-
-  function toggleTheme() {
-    const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
-    document.documentElement.dataset.theme = theme
-    localStorage.setItem('theme', theme)
-  }
 
   function onSearch(query: string) {
     const searching = screen === 'search'

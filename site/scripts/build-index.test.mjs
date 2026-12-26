@@ -49,7 +49,7 @@ test('indexes every kind of artifact and skips a broken plugin', (t) => {
     },
     'plugins/demo/README.md': '# Demo\n\nHello.',
     'plugins/demo/CHANGELOG.md': '# Changelog\n\n## 1.1.0 — 2026-02-01\n\n### Added\n- **New** thing\n\n## 1.0.0 - 2026-01-01\n\n- First',
-    'plugins/demo/skills/one/SKILL.md': '---\ndescription: Does one\nallowed-tools: Bash(git log:*), Read\n---\nBody',
+    'plugins/demo/skills/one/SKILL.md': '---\ndescription: Does one\nkeywords: a, b\nallowed-tools: Bash(git log:*), Read\n---\nBody',
     'plugins/demo/skills/one/references/extra.md': 'not a skill',
     'plugins/demo/skills/two/SKILL.md': '---\ndescription: Two\nuser-invocable: false\n---\n',
     'plugins/demo/agents/bot.md': '---\nnever closed',
@@ -64,6 +64,8 @@ test('indexes every kind of artifact and skips a broken plugin', (t) => {
     'hook:demo/PostToolUse', 'mcp:demo/db', 'plugin:base', 'plugin:remote',
   ])
   assert.deepEqual(byId['skill:demo/one'].tools, ['Bash(git log:*)', 'Read'])
+  // The plugin's keywords describe the plugin, not everything in it.
+  assert.deepEqual(['plugin:demo', 'skill:demo/one', 'skill:demo/two', 'mcp:demo/db'].map((id) => byId[id].keywords), [['x'], ['a', 'b'], [], []])
   assert.equal(byId['skill:demo/one'].invocation, '/demo:one')
   assert.equal(byId['skill:demo/two'].invocation, undefined)
   assert.equal(byId['command:demo/git/tidy'].invocation, '/demo:git:tidy')

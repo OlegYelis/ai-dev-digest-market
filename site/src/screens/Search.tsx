@@ -6,6 +6,8 @@ import { navigate, searchHref } from '../router.ts'
 import { applyFacets, type Facet, FACETS, facetValues, type SearchProvider, sortHits } from '../search.ts'
 import { EmptyCatalog } from './Home.tsx'
 
+const KEYWORD_LIMIT = 24
+
 export function Search({ catalog, provider, params }: { catalog: Catalog; provider: SearchProvider; params: URLSearchParams }) {
   const [drawer, setDrawer] = useState(false)
   useEffect(() => {
@@ -35,6 +37,12 @@ export function Search({ catalog, provider, params }: { catalog: Catalog; provid
     const counts = new Map(catalog.entries.flatMap((entry) => facetValues(entry, facet)).filter(Boolean).map((value) => [value, 0]))
     for (const { entry } of hits) for (const value of new Set(facetValues(entry, facet))) counts.set(value, (counts.get(value) ?? 0) + 1)
     const all = [...counts]
+    if (facet === 'keyword') {
+      // The most common ones, plus any selected ones so they can be switched off.
+      return all
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .filter(([value], i) => i < KEYWORD_LIMIT || params.has(facet, value))
+    }
     return facet === 'kind'
       ? all.sort((a, b) => KINDS.indexOf(a[0] as Kind) - KINDS.indexOf(b[0] as Kind))
       : all.sort((a, b) => a[0].localeCompare(b[0]))

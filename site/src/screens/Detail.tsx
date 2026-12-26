@@ -45,6 +45,7 @@ export function PluginDetail({ catalog, plugin }: { catalog: Catalog; plugin: En
                   {items.map((item) => (
                     <a key={item.id} href={entryHref(item)}>
                       <strong>{item.displayName}</strong>
+                      {item.invocation && <span className="mono ellipsis accent">{item.invocation}</span>}
                       <span className="ellipsis dim small">{item.description}</span>
                     </a>
                   ))}

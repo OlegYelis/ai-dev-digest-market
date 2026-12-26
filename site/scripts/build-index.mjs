@@ -177,11 +177,12 @@ export function buildIndex(root, { repo, commit, collections = [] }) {
         description: String(data.description ?? firstParagraph(body)),
         tools: toolList(data.tools ?? data['allowed-tools']),
         model: data.model,
+        keywords: [data.keywords ?? data.tags ?? []].flat().flatMap((value) => value.split(',')).map((value) => value.trim()).filter(Boolean),
         invocation: data['user-invocable'] === 'false' ? undefined : invocation,
       })
     }
     const fromJson = (kind, entryName, path, config, description) =>
-      entry(kind, entryName, path, `\`\`\`json\n${JSON.stringify(config, null, 2)}\n\`\`\``, { description })
+      entry(kind, entryName, path, `\`\`\`json\n${JSON.stringify(config, null, 2)}\n\`\`\``, { description, keywords: [] })
 
     const children = []
     if (local) {
